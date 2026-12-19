@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Models\User;
 use Illuminate\Console\Command as BaseCommand;
 
 abstract class Command extends BaseCommand
@@ -11,7 +12,7 @@ abstract class Command extends BaseCommand
         $id = $this->option('user');
 
         if (! $id) {
-            error('Please provide --user (id or email).');
+            $this->error('Please provide --user (id or email).');
 
             return null;
         }
@@ -19,7 +20,7 @@ abstract class Command extends BaseCommand
         $user = User::where('id', $id)->orWhere('email', $id)->first();
 
         if (! $user) {
-            error('User not found.');
+            $this->error('User not found.');
 
             return null;
         }
